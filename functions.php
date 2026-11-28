@@ -224,6 +224,26 @@ add_action( 'wp_head', function () {
 } );
 
 /**
+ * Image de partage par défaut sur les réseaux sociaux (Yoast SEO).
+ * Sans elle, Yoast reprend la première image du contenu, souvent un pictogramme SVG
+ * que Facebook et LinkedIn n'affichent pas. Les contenus qui ont une image à la une gardent la leur.
+ */
+add_filter( 'wpseo_add_opengraph_images', function ( $images ) {
+	if ( ( is_singular() && has_post_thumbnail() ) || ! is_object( $images ) || ! method_exists( $images, 'add_image' ) ) {
+		return $images;
+	}
+	$images->add_image(
+		array(
+			'url'    => get_theme_file_uri( 'assets/images/partage/digima-partage.png' ),
+			'width'  => 1200,
+			'height' => 630,
+			'type'   => 'image/png',
+		)
+	);
+	return $images;
+} );
+
+/**
  * Pages qui commencent par un hero ou un en-tête de page (patterns digima/hero, digima/en-tete-page) :
  * modèle « Page pleine largeur » automatiquement, sans titre en double.
  * Un modèle choisi à la main dans l'éditeur reste prioritaire.
