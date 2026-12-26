@@ -244,6 +244,13 @@ add_filter( 'wpseo_add_opengraph_images', function ( $images ) {
 } );
 
 /**
+ * Désactive sizes="auto" sur les images en chargement différé.
+ * Avec cet attribut, Chrome redemande en boucle une image introuvable (404) en alternant entre
+ * deux tailles : des dizaines de requêtes par seconde, jusqu'au blocage par l'hébergeur (12/2026).
+ */
+add_filter( 'wp_img_tag_add_auto_sizes', '__return_false' );
+
+/**
  * Pages qui commencent par un hero ou un en-tête de page (patterns digima/hero, digima/en-tete-page) :
  * modèle « Page pleine largeur » automatiquement, sans titre en double.
  * Un modèle choisi à la main dans l'éditeur reste prioritaire.
